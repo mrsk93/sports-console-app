@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-import { NavigationIcon } from '../../navigation/navigation.config';
+import { ConsoleIconName } from '../../models/icon.model';
 
 @Component({
   selector: 'app-console-icon',
@@ -9,5 +9,5 @@ import { NavigationIcon } from '../../navigation/navigation.config';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConsoleIconComponent {
-  readonly name = input.required<NavigationIcon>();
+  readonly name = input.required<ConsoleIconName>();
 }
