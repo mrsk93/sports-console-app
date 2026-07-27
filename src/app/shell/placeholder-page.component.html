@@ -4,7 +4,7 @@
     <div class="placeholder-page__heading">
       <div>
         <h2 class="placeholder-page__title">{{ title }}</h2>
-        <p>{{ description }}</p>
+        <p class="placeholder-page__description">{{ description }}</p>
       </div>
       <span class="placeholder-page__status">Placeholder</span>
     </div>
@@ -14,7 +14,9 @@
     <div class="placeholder-page__panel-icon" aria-hidden="true">B</div>
     <div>
       <h3 class="placeholder-page__panel-title">Ready for feature work</h3>
-      <p>The shared navigation, page context, search contract, and visual foundation are active on this route.</p>
+      <p class="placeholder-page__panel-description">
+        The shared navigation, page context, search contract, and visual foundation are active on this route.
+      </p>
       @if (searchQuery()) {
         <p class="placeholder-page__query">Route search: {{ searchQuery() }}</p>
       }
