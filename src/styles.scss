@@ -1,3 +1,7 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
 :root {
   --color-surface-deep: #131515;
   --color-surface: #131515;
@@ -21,6 +25,30 @@
   --font-display: 'Poppins', 'Inter', sans-serif;
   --font-body: 'Inter', 'Open Sans', sans-serif;
   --font-control: 'Open Sans', 'Inter', sans-serif;
+}
+
+.sidebar .mat-expansion-panel {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+}
+
+.sidebar .mat-expansion-panel-header {
+  height: 32px;
+  min-height: 32px;
+  padding: 4px 16px;
+  border-radius: 0;
+}
+
+.sidebar .mat-expansion-panel-header:hover,
+.sidebar .mat-expansion-panel-header.mat-expanded,
+.sidebar .mat-expansion-panel-header.mat-expanded:hover {
+  background: transparent;
+}
+
+.sidebar .mat-expansion-panel-body {
+  padding: 0;
 }
 
 * {

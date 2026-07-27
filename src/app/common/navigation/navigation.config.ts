@@ -1,24 +1,9 @@
-export type NavigationIcon =
-  | 'dashboard'
-  | 'sports'
-  | 'matches'
-  | 'decisions'
-  | 'restricted'
-  | 'verification'
-  | 'video'
-  | 'report'
-  | 'finance'
-  | 'users'
-  | 'governing'
-  | 'organisation'
-  | 'settings'
-  | 'menu'
-  | 'search';
+import { NavigationIconName } from '../models/icon.model';
 
 export interface NavigationItem {
   readonly label: string;
   readonly route: string;
-  readonly icon: NavigationIcon;
+  readonly icon: NavigationIconName;
   readonly placeholderDescription: string;
 }
 
@@ -29,42 +14,48 @@ export interface NavigationGroup {
 
 export const navigationGroups: readonly NavigationGroup[] = [
   {
-    label: 'Match Management',
+    label: 'Main',
     items: [
       {
         label: 'Dashboard',
         route: '/dashboard',
-        icon: 'dashboard',
+        icon: 'professional_dashboard',
         placeholderDescription: 'The console dashboard will be added in a later task.',
       },
       {
-        label: 'Sports',
-        route: '/sports',
-        icon: 'sports',
-        placeholderDescription: 'Sport management will be added in a later task.',
+        label: 'Users',
+        route: '/users',
+        icon: 'users',
+        placeholderDescription: 'User management will be added in a later task.',
       },
       {
-        label: 'Matches',
-        route: '/matches',
-        icon: 'matches',
-        placeholderDescription: 'Match management will be added in a later task.',
+        label: 'Registrations',
+        route: '/registrations',
+        icon: 'megaphone',
+        placeholderDescription: 'Registration management will be added in a later task.',
       },
       {
-        label: 'Decisions',
-        route: '/decisions',
-        icon: 'decisions',
-        placeholderDescription: 'Decision management will be added in a later task.',
+        label: 'Reporting',
+        route: '/reporting',
+        icon: 'report',
+        placeholderDescription: 'Reporting will be added in a later task.',
       },
       {
-        label: 'Restricted Views',
-        route: '/restricted-views',
-        icon: 'restricted',
-        placeholderDescription: 'Restricted views will be added in a later task.',
+        label: 'Restricted Devices',
+        route: '/restricted-devices',
+        icon: 'no_flash',
+        placeholderDescription: 'Restricted device management will be added in a later task.',
+      },
+      {
+        label: 'Restricted Words',
+        route: '/restricted-words',
+        icon: 'restricted_words',
+        placeholderDescription: 'Restricted word management will be added in a later task.',
       },
     ],
   },
   {
-    label: 'Publishing',
+    label: 'Content',
     items: [
       {
         label: 'Verifications',
@@ -79,56 +70,22 @@ export const navigationGroups: readonly NavigationGroup[] = [
         placeholderDescription: 'Video management will be added in a later task.',
       },
       {
-        label: 'Athlete Bug Requests',
-        route: '/athlete-bug-requests',
-        icon: 'report',
-        placeholderDescription: 'Athlete bug requests will be added in a later task.',
+        label: 'Athlete Blog Requests',
+        route: '/athlete-blog-requests',
+        icon: 'featured',
+        placeholderDescription: 'Athlete blog requests will be added in a later task.',
       },
       {
-        label: 'Reports',
-        route: '/reports',
-        icon: 'report',
-        placeholderDescription: 'Reports will be added in a later task.',
-      },
-    ],
-  },
-  {
-    label: 'Finance',
-    items: [
-      {
-        label: 'Finance',
-        route: '/finance',
-        icon: 'finance',
-        placeholderDescription: 'Finance workflows will be added in a later task.',
-      },
-    ],
-  },
-  {
-    label: 'System',
-    items: [
-      {
-        label: 'Users',
-        route: '/users',
-        icon: 'users',
-        placeholderDescription: 'User management will be added in a later task.',
+        label: 'Referrals',
+        route: '/referrals',
+        icon: 'referral',
+        placeholderDescription: 'Referral management will be added in a later task.',
       },
       {
-        label: 'Governing Bodies',
-        route: '/governing-bodies',
-        icon: 'governing',
-        placeholderDescription: 'Governing body management will be added in a later task.',
-      },
-      {
-        label: 'Organisations',
-        route: '/organisations',
-        icon: 'organisation',
-        placeholderDescription: 'Organisation management will be added in a later task.',
-      },
-      {
-        label: 'Settings',
-        route: '/settings',
-        icon: 'settings',
-        placeholderDescription: 'System settings will be added in a later task.',
+        label: 'Sports',
+        route: '/sports',
+        icon: 'sports',
+        placeholderDescription: 'Sport management will be added in a later task.',
       },
     ],
   },

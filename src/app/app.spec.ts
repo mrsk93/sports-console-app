@@ -20,10 +20,12 @@ describe('console shell', () => {
 
     expect(page.querySelector('h1')?.textContent).toContain('Dashboard');
     expect(page.querySelector('nav[aria-label="Primary navigation"]')).not.toBeNull();
-    expect(page.textContent).toContain('Match Management');
-    expect(page.textContent).toContain('Publishing');
-    expect(page.textContent).toContain('Finance');
-    expect(page.textContent).toContain('System');
+    expect(page.textContent).toContain('Main');
+    expect(page.textContent).toContain('Content');
+    expect(page.textContent).toContain('Registrations');
+    expect(page.textContent).toContain('Restricted Words');
+    expect(page.textContent).toContain('Athlete Blog Requests');
+    expect(page.textContent).toContain('Referrals');
     expect(page.querySelector('a[aria-current="page"]')?.textContent).toContain('Dashboard');
   });
 
@@ -43,6 +45,28 @@ describe('console shell', () => {
     expect(page.querySelector('.sidebar--collapsed')).not.toBeNull();
     expect(page.querySelector('a[aria-label="Sports"]')).not.toBeNull();
     expect(page.querySelector('button[aria-label="Expand sidebar"]')).not.toBeNull();
+  });
+
+  it('toggles navigation groups independently', async () => {
+    configureRouter();
+
+    const harness = await RouterTestingHarness.create('/dashboard');
+    const page = harness.fixture.nativeElement as HTMLElement;
+    const contentHeader = Array.from(page.querySelectorAll('.sidebar__group-header')).find((header) =>
+      header.textContent?.includes('Content')
+    ) as HTMLButtonElement;
+
+    expect(contentHeader.getAttribute('aria-expanded')).toBe('true');
+
+    contentHeader.click();
+    harness.fixture.detectChanges();
+
+    expect(contentHeader.getAttribute('aria-expanded')).toBe('false');
+
+    contentHeader.click();
+    harness.fixture.detectChanges();
+
+    expect(contentHeader.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('activates and cancels route-scoped search', async () => {
