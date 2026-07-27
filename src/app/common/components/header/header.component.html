@@ -1,0 +1,23 @@
+<header class="header">
+  <div class="header__title-wrap">
+    <span class="header__eyebrow">Buzzer Intelligence</span>
+    <h1>{{ title() }}</h1>
+  </div>
+
+  <div class="header__search" [class.header__search--active]="search.isActive()" role="search">
+    <app-console-icon name="sports" />
+    <label class="sr-only" [for]="'console-search-' + title()">Search {{ title() }}</label>
+    <input
+      [id]="'console-search-' + title()"
+      type="search"
+      autocomplete="off"
+      placeholder="Search"
+      [value]="search.query()"
+      (focus)="activateSearch()"
+      (input)="onSearchInput($event)"
+    />
+    @if (search.isActive()) {
+      <button type="button" (click)="cancelSearch()">Cancel</button>
+    }
+  </div>
+</header>

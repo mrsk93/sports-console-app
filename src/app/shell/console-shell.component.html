@@ -1,0 +1,10 @@
+<div class="console-shell" [class.console-shell--collapsed]="isSidebarCollapsed()">
+  <app-sidebar [collapsed]="isSidebarCollapsed()" (collapsedChange)="onSidebarCollapsedChange($event)" />
+
+  <main class="console-shell__main">
+    <app-console-header [title]="pageTitle()" />
+    <section class="console-shell__content">
+      <router-outlet />
+    </section>
+  </main>
+</div>

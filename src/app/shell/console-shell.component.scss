@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.console-shell {
+  --sidebar-width: 248px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--color-surface-deep);
+  color: var(--color-text-primary);
+  transition: grid-template-columns 180ms ease;
+}
+.console-shell--collapsed {
+  --sidebar-width: 76px;
+}
+.console-shell__main {
+  display: flex;
+  min-width: 0;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+.console-shell__content {
+  min-width: 0;
+  flex: 1;
+  padding: 30px 28px 42px;
+  overflow: auto;
+  background: var(--color-surface-deep);
+}
+
+@media (max-width: 760px) {
+  .console-shell {
+    --sidebar-width: 76px;
+  }
+  .console-shell__content {
+    padding: 22px 20px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-shell {
+    transition: none;
+  }
+}

@@ -1,0 +1,99 @@
+:host {
+  display: block;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 86px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: var(--color-surface);
+}
+.header__title-wrap {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.header__eyebrow {
+  color: var(--color-text-subtle);
+  font: 500 10px/14px var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.header h1 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-primary);
+  font: 700 25px/32px var(--font-display);
+  letter-spacing: -0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header__search {
+  display: flex;
+  align-items: center;
+  width: min(100%, 472px);
+  min-width: 180px;
+  height: 46px;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-surface-input);
+  color: var(--color-text-muted);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+.header__search:focus-within,
+.header__search--active {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+.header__search app-console-icon {
+  width: 21px;
+  height: 21px;
+  flex-basis: 21px;
+  opacity: 0.62;
+}
+.header__search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: 400 16px/22px var(--font-body);
+}
+.header__search input::placeholder {
+  color: var(--color-text-muted);
+}
+.header__search input::-webkit-search-cancel-button {
+  display: none;
+}
+.header__search button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-yellow);
+  cursor: pointer;
+  font: 600 13px/18px var(--font-control);
+}
+.header__search button:hover {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 700px) {
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .header__search {
+    width: 100%;
+  }
+}

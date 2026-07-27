@@ -1,0 +1,50 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed()">
+  <div class="sidebar__brand">
+    <span class="sidebar__brand-mark" aria-hidden="true">B</span>
+    <div class="sidebar__brand-copy">
+      <strong>Buzzer</strong>
+      <span>Admin Console</span>
+    </div>
+    <button
+      class="sidebar__collapse"
+      type="button"
+      (click)="toggleCollapsed()"
+      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    >
+      <app-console-icon name="menu" />
+    </button>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Primary navigation">
+    @for (group of navigationGroups; track group.label) {
+      <section class="sidebar__group" [attr.aria-label]="group.label">
+        <p class="sidebar__group-label">{{ group.label }}</p>
+        <div class="sidebar__items">
+          @for (item of group.items; track item.route) {
+            <a
+              class="sidebar__item"
+              [routerLink]="item.route"
+              routerLinkActive="sidebar__item--active"
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: true }"
+              [attr.aria-label]="collapsed() ? item.label : null"
+              [title]="collapsed() ? item.label : null"
+            >
+              <app-console-icon [name]="item.icon" />
+              <span class="sidebar__item-label">{{ item.label }}</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  </nav>
+
+  <div class="sidebar__user">
+    <span class="sidebar__avatar" aria-hidden="true">A</span>
+    <div class="sidebar__user-copy">
+      <strong>Admin user</strong>
+      <span>Console operator</span>
+    </div>
+  </div>
+</aside>

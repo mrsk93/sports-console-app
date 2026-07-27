@@ -3,14 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-placeholder-page',
-  template: `
-    <main>
-      <h1>{{ route.snapshot.data['title'] }}</h1>
-      <p>{{ route.snapshot.data['description'] }}</p>
-    </main>
-  `,
+  templateUrl: './placeholder-page.component.html',
+  styleUrl: './placeholder-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlaceholderPageComponent {
-  protected readonly route = inject(ActivatedRoute);
+  private readonly route = inject(ActivatedRoute);
+  protected readonly title = this.route.snapshot.data['title'] as string;
+  protected readonly description = this.route.snapshot.data['description'] as string;
 }
