@@ -20,7 +20,7 @@
   justify-content: space-between;
   gap: 20px;
 }
-.placeholder-page h2 {
+.placeholder-page__title {
   margin: 0;
   color: var(--color-text-primary);
   font: 700 32px/40px var(--font-display);
@@ -65,17 +65,22 @@
   font: 700 28px/1 var(--font-display);
   transform: skew(-8deg);
 }
-.placeholder-page h3 {
+.placeholder-page__panel-title {
   margin: 0;
   color: var(--color-text-primary);
   font: 700 18px/24px var(--font-display);
+}
+.placeholder-page__query {
+  color: var(--color-yellow) !important;
+  font-family: var(--font-control) !important;
+  font-size: 12px !important;
 }
 
 @media (max-width: 560px) {
   .placeholder-page__heading {
     flex-direction: column;
   }
-  .placeholder-page h2 {
+  .placeholder-page__title {
     font-size: 28px;
     line-height: 36px;
   }

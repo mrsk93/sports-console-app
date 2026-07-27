@@ -9,6 +9,7 @@ import { ConsoleSearchService } from '../common/services/console-search.service'
 
 @Component({
   selector: 'app-console-shell',
+  providers: [ConsoleSearchService],
   imports: [HeaderComponent, RouterOutlet, SidebarComponent],
   templateUrl: './console-shell.component.html',
   styleUrl: './console-shell.component.scss',

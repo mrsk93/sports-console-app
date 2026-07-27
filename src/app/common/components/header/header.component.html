@@ -1,11 +1,11 @@
 <header class="header">
   <div class="header__title-wrap">
     <span class="header__eyebrow">Buzzer Intelligence</span>
-    <h1>{{ title() }}</h1>
+    <h1 class="header__title">{{ title() }}</h1>
   </div>
 
   <div class="header__search" [class.header__search--active]="search.isActive()" role="search">
-    <app-console-icon name="sports" />
+    <app-console-icon name="search" />
     <label class="sr-only" [for]="'console-search-' + title()">Search {{ title() }}</label>
     <input
       [id]="'console-search-' + title()"
