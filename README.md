@@ -1,59 +1,32 @@
-# SportsConsoleApp
+# Buzzer Intelligence Console
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Angular 21 standalone application for the Buzzer Intelligence sports console.
 
-## Development server
-
-To start a local development server, run:
+## Local workflow
 
 ```bash
-ng serve
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The application opens at `http://localhost:4200` on the dashboard route. The
+initial shell includes grouped navigation, responsive sidebar collapse, a
+route-scoped search control, and placeholder destinations for later tasks.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Useful checks:
 
 ```bash
-ng generate component component-name
+npm run check
+npm run build:development
+npm run build:production
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Deployment
 
-```bash
-ng generate --help
-```
+The repository is configured for Vercel’s Angular build output. Connect the
+GitHub repository to Vercel with `main` as the production branch; pull requests
+can use Vercel preview deployments. No GitHub remote or Vercel project is
+configured by this local workspace.
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Environment-specific API values live in `src/environments`. Components should
+consume the shared API configuration rather than embedding backend URLs.
