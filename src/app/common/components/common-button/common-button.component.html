@@ -1,0 +1,26 @@
+<button
+  class="common-button"
+  [class.common-button--primary]="variant() === 'primary'"
+  [class.common-button--secondary]="variant() === 'secondary'"
+  [class.common-button--ghost]="variant() === 'ghost'"
+  [class.common-button--icon]="variant() === 'icon'"
+  [class.common-button--full-width]="fullWidth()"
+  [class.common-button--loading]="busy()"
+  [class.common-button--leading-icon]="iconPlacement() === 'leading'"
+  [class.login-provider-button]="hasHostClass('login-provider-button')"
+  [class.login-provider-button--primary]="hasHostClass('login-provider-button--primary')"
+  [class.sidebar__collapse--collapsed]="hasHostClass('sidebar__collapse--collapsed')"
+  [type]="type()"
+  [disabled]="isDisabled()"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-disabled]="isDisabled() ? 'true' : null"
+  [attr.aria-busy]="busy() ? 'true' : null"
+  [title]="title()"
+  (click)="onClick($event)"
+>
+  <span class="common-button__icon"><ng-content select="app-console-icon" /></span>
+  @if (busy()) {
+    <span class="common-button__spinner" aria-hidden="true"></span>
+  }
+  <span class="common-button__content"><ng-content /></span>
+</button>

@@ -8,15 +8,16 @@
       alt="Buzzer Admin Console"
     />
     <app-console-icon class="sidebar__brand-mark" name="buzzer_logo" />
-    <button
+    <app-common-button
       class="sidebar__collapse"
-      type="button"
-      (click)="toggleCollapsed()"
-      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      variant="icon"
+      [class.sidebar__collapse--collapsed]="collapsed()"
+      [ariaLabel]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
       [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      (clicked)="toggleCollapsed()"
     >
       <app-console-icon name="collapse" />
-    </button>
+    </app-common-button>
   </div>
 
   <nav class="sidebar__nav" aria-label="Primary navigation">
@@ -67,7 +68,9 @@
     <span class="sidebar__avatar" aria-hidden="true">{{ userInitial() }}</span>
     <div class="sidebar__user-copy">
       <span class="sidebar__user-name">{{ user()?.email ?? 'Account' }}</span>
-      <button class="sidebar__sign-out" type="button" (click)="signOut.emit()">Sign out</button>
+      <app-common-button class="sidebar__sign-out" variant="ghost" (clicked)="signOut.emit()"
+        >Sign out</app-common-button
+      >
     </div>
   </div>
 </aside>

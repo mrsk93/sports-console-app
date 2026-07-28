@@ -3,12 +3,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatExpansionModule } from '@angular/material/expansion';
 
 import { AuthUser } from '../../../auth/models/auth.model';
+import { CommonButtonComponent } from '../common-button/common-button.component';
 import { ConsoleIconComponent } from '../console-icon/console-icon.component';
 import { navigationGroups } from '../../navigation/navigation.config';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [ConsoleIconComponent, MatExpansionModule, RouterLink, RouterLinkActive],
+  imports: [CommonButtonComponent, ConsoleIconComponent, MatExpansionModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

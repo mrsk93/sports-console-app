@@ -120,6 +120,7 @@ describe('console shell', () => {
     harness.fixture.detectChanges();
 
     expect(page.querySelector('.header__search')?.classList.contains('header__search--active')).toBe(true);
+    expect(page.querySelector('.header__search')?.classList.contains('header__search--focused')).toBe(true);
     expect(page.querySelector('.header__search button')).toBeNull();
     expect(searchInput.value).toBe('Writing');
   });

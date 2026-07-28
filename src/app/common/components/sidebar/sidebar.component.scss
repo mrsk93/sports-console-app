@@ -54,6 +54,14 @@
 .sidebar__collapse:hover {
   color: var(--color-text-primary);
 }
+.sidebar__collapse app-console-icon {
+  opacity: 0.54;
+  transition: opacity 160ms ease;
+}
+.sidebar__collapse:hover app-console-icon,
+.sidebar__collapse:focus-within app-console-icon {
+  opacity: 1;
+}
 .sidebar--collapsed .sidebar__collapse app-console-icon {
   transform: rotate(180deg);
 }
@@ -96,6 +104,10 @@
 }
 .sidebar__item:hover {
   background: rgba(255, 255, 255, 0.06);
+}
+.sidebar__item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
 }
 .sidebar__item--active {
   background: rgba(255, 255, 255, 0.1);

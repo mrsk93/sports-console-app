@@ -1,0 +1,39 @@
+<div
+  class="common-select"
+  [class.common-select--filled]="variant() === 'filled'"
+  [class.common-select--compact]="variant() === 'compact'"
+  [class.common-select--invalid]="showValidationError()"
+>
+  @if (label()) {
+    <label class="common-select__label" [class.common-select__label--hidden]="labelHidden()" [for]="nativeId()">
+      {{ label() }}
+      @if (required()) {
+        <span aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <select
+    class="common-select__control"
+    [id]="nativeId()"
+    [name]="name()"
+    [required]="required()"
+    [disabled]="effectiveDisabled()"
+    [value]="value()"
+    [attr.aria-invalid]="showValidationError() ? 'true' : null"
+    [attr.aria-required]="required() ? 'true' : null"
+    [attr.aria-describedby]="showValidationError() ? nativeId() + '-error' : hint() ? nativeId() + '-hint' : null"
+    (change)="onChangeValue($event)"
+    (blur)="onBlur()"
+  >
+    <ng-content />
+  </select>
+
+  @if (showValidationError()) {
+    <p class="common-select__message common-select__message--error" [id]="nativeId() + '-error'" role="alert">
+      {{ validationText() }}
+    </p>
+  } @else if (hint()) {
+    <p class="common-select__message" [id]="nativeId() + '-hint'">{{ hint() }}</p>
+  }
+</div>

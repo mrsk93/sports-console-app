@@ -6,12 +6,14 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Subject, catchError, finalize, from, of, switchMap, tap, throwError } from 'rxjs';
 
 import { ConsoleIconComponent } from '../../common/components/console-icon/console-icon.component';
+import { CommonButtonComponent } from '../../common/components/common-button/common-button.component';
+import { CommonInputComponent } from '../../common/components/common-input/common-input.component';
 import { AuthApiError, LoginRequest } from '../models/auth.model';
 import { AuthService } from '../../core/auth/services/auth.service';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ConsoleIconComponent, FormsModule],
+  imports: [CommonButtonComponent, CommonInputComponent, ConsoleIconComponent, FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

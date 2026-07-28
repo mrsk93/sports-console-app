@@ -38,16 +38,19 @@
   min-width: 180px;
   height: 48px;
   gap: 8px;
-  padding: 12px 8px;
+  padding: 11px 7px;
   border: 1px solid transparent;
   border-radius: 12px;
   background: var(--color-surface-input);
   color: var(--color-text-muted);
   transition: border-color 160ms ease;
 }
-.header__search:focus-within,
 .header__search--active {
   border-color: var(--color-border);
+}
+.header__search:focus-within,
+.header__search--focused {
+  border-color: var(--focus-ring-color);
 }
 .header__search app-console-icon {
   width: 24px;
@@ -55,22 +58,11 @@
   flex: 0 0 24px;
   opacity: 0.24;
 }
-.header__search input {
+.header__search app-common-input {
   width: 100%;
+  height: 24px;
   min-width: 0;
   flex: 1 1 auto;
-  padding: 0 16px 0 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--color-text-primary);
-  font: 400 16px/22px var(--font-body);
-}
-.header__search input::placeholder {
-  color: var(--color-text-subtle);
-}
-.header__search input::-webkit-search-cancel-button {
-  display: none;
 }
 /* Keep the compact header readable when the shell has limited width. */
 @media (max-width: 700px) {
@@ -92,10 +84,9 @@
     flex-basis: 48px;
     min-width: 48px;
     width: 48px;
-    padding-inline: 12px;
+    padding: 11px;
   }
-  .header__search input,
-  .header__search input {
+  .header__search app-common-input {
     display: none;
   }
 }
