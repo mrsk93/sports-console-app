@@ -1,8 +1,10 @@
+export type AuthRole = 'admin' | 'user' | 'moderator' | 'organisation';
+
 export interface AuthUser {
   readonly id: string;
   readonly email: string;
   readonly name: string;
-  readonly role: string;
+  readonly role: AuthRole;
 }
 
 export interface LoginRequest {

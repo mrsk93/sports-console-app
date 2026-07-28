@@ -1,7 +1,12 @@
 import { Environment } from './environment.model';
-import { productionEnvironment } from './environment.production';
 
-export const environment: Environment = {
+export const developmentEnvironment: Environment = {
   production: false,
-  api: productionEnvironment.api,
+  useMockApi: false,
+  api: {
+    baseUrl: 'https://buzzer-game-moderation-backend.vercel.app',
+    prefix: '/api',
+  },
 };
+
+export const environment = developmentEnvironment;

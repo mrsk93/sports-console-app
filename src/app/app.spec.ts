@@ -13,7 +13,7 @@ const authenticatedUser = {
   id: 'user-1',
   email: 'admin@buzzer.dev',
   name: 'Admin User',
-  role: 'admin',
+  role: 'admin' as const,
 };
 
 describe('console shell', () => {
