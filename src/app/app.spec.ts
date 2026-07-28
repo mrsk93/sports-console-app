@@ -12,13 +12,13 @@ describe('console shell', () => {
     });
   }
 
-  it('opens the dashboard with grouped navigation and page context', async () => {
+  it('opens the dashboard with grouped navigation and a fixed section header', async () => {
     configureRouter();
 
     const harness = await RouterTestingHarness.create('/dashboard');
     const page = harness.fixture.nativeElement as HTMLElement;
 
-    expect(page.querySelector('h1')?.textContent).toContain('Dashboard');
+    expect(page.querySelector('h1')?.textContent).toContain('Sport Management');
     expect(page.querySelector('nav[aria-label="Primary navigation"]')).not.toBeNull();
     expect(page.textContent).toContain('Match Management');
     expect(page.textContent).toContain('Publishing');
@@ -40,7 +40,7 @@ describe('console shell', () => {
     const collapseButton = page.querySelector('button[aria-label="Collapse sidebar"]') as HTMLButtonElement;
 
     expect(TestBed.inject(Router).url).toBe('/sports');
-    expect(page.querySelector('h1')?.textContent).toContain('Sports');
+    expect(page.querySelector('h1')?.textContent).toContain('Sport Management');
 
     collapseButton.click();
     harness.fixture.detectChanges();

@@ -44,6 +44,7 @@ __screenshots__/
 Thumbs.db
 
 # Local development guidance and agent memory
+/.scratch/
 /docs/Console-project-initialisation+Sports.md
 /docs/DEVELOPER_GUIDE.md
 /docs/GitHub-Collaboration-&-Workflow-Guidelines.md
