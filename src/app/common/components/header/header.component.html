@@ -15,8 +15,5 @@
       (focus)="activateSearch()"
       (input)="onSearchInput($event)"
     />
-    @if (search.isActive()) {
-      <button type="button" (click)="cancelSearch()">Cancel</button>
-    }
   </div>
 </header>

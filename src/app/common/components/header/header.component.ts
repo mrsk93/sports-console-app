@@ -24,8 +24,4 @@ export class HeaderComponent {
   protected activateSearch(): void {
     this.search.activate();
   }
-
-  protected cancelSearch(): void {
-    this.search.reset();
-  }
 }

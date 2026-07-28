@@ -2,8 +2,8 @@ import { apiConfig } from './api-config';
 import { productionEnvironment } from '../../../environments/environment.production';
 
 describe('api configuration', () => {
-  it('exposes the configured development backend API boundary', () => {
-    expect(apiConfig.apiUrl).toBe('http://localhost:3000/api');
+  it('exposes the configured development API boundary', () => {
+    expect(apiConfig.apiUrl).toBe('https://buzzer-game-moderation-backend.vercel.app/api');
     expect(apiConfig.prefix).toBe('/api');
   });
 

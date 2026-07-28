@@ -1,9 +1,7 @@
 import { Environment } from './environment.model';
+import { productionEnvironment } from './environment.production';
 
 export const environment: Environment = {
   production: false,
-  api: {
-    baseUrl: 'http://localhost:3000',
-    prefix: '/api',
-  },
+  api: productionEnvironment.api,
 };
