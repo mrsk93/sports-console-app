@@ -26,6 +26,9 @@ describe('console shell', () => {
     expect(page.textContent).toContain('Restricted Words');
     expect(page.textContent).toContain('Athlete Blog Requests');
     expect(page.textContent).toContain('Referrals');
+    expect(page.textContent).toContain('Finance');
+    expect(page.textContent).toContain('System');
+    expect(page.textContent).toContain('Placeholder Text');
     expect(page.querySelector('a[aria-current="page"]')?.textContent).toContain('Dashboard');
   });
 
@@ -69,7 +72,7 @@ describe('console shell', () => {
     expect(contentHeader.getAttribute('aria-expanded')).toBe('true');
   });
 
-  it('activates and cancels route-scoped search', async () => {
+  it('activates route-scoped search without a cancel control', async () => {
     configureRouter();
 
     const harness = await RouterTestingHarness.create('/dashboard');
@@ -81,13 +84,8 @@ describe('console shell', () => {
     searchInput.dispatchEvent(new Event('input', { bubbles: true }));
     harness.fixture.detectChanges();
 
-    expect(page.querySelector('.header__search button')?.textContent).toContain('Cancel');
-    expect(searchInput.value).toBe('Writing');
-
-    (page.querySelector('.header__search button') as HTMLButtonElement).click();
-    harness.fixture.detectChanges();
-
+    expect(page.querySelector('.header__search')?.classList.contains('header__search--active')).toBe(true);
     expect(page.querySelector('.header__search button')).toBeNull();
-    expect(searchInput.value).toBe('');
+    expect(searchInput.value).toBe('Writing');
   });
 });

@@ -89,6 +89,52 @@ export const navigationGroups: readonly NavigationGroup[] = [
       },
     ],
   },
+  {
+    label: 'Finance',
+    items: [
+      {
+        label: 'Payments',
+        route: '/payments',
+        icon: 'currency',
+        placeholderDescription: 'Payment management will be added in a later task.',
+      },
+      {
+        label: 'Payouts',
+        route: '/payouts',
+        icon: 'task_complete',
+        placeholderDescription: 'Payout management will be added in a later task.',
+      },
+      {
+        label: 'Financial Reports',
+        route: '/financial-reports',
+        icon: 'report',
+        placeholderDescription: 'Financial reporting will be added in a later task.',
+      },
+    ],
+  },
+  {
+    label: 'System',
+    items: [
+      {
+        label: 'Settings',
+        route: '/settings',
+        icon: 'settings',
+        placeholderDescription: 'System settings will be added in a later task.',
+      },
+      {
+        label: 'Organisation',
+        route: '/organisation',
+        icon: 'organisation',
+        placeholderDescription: 'Organisation management will be added in a later task.',
+      },
+      {
+        label: 'Governance',
+        route: '/governance',
+        icon: 'governing',
+        placeholderDescription: 'Governance tools will be added in a later task.',
+      },
+    ],
+  },
 ];
 
 export const navigationItems: readonly NavigationItem[] = navigationGroups.flatMap((group) => group.items);
