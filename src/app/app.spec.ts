@@ -20,8 +20,8 @@ describe('console shell', () => {
 
     expect(page.querySelector('h1')?.textContent).toContain('Dashboard');
     expect(page.querySelector('nav[aria-label="Primary navigation"]')).not.toBeNull();
-    expect(page.textContent).toContain('Main');
-    expect(page.textContent).toContain('Content');
+    expect(page.textContent).toContain('Match Management');
+    expect(page.textContent).toContain('Publishing');
     expect(page.textContent).toContain('Registrations');
     expect(page.textContent).toContain('Restricted Words');
     expect(page.textContent).toContain('Athlete Blog Requests');
@@ -53,7 +53,7 @@ describe('console shell', () => {
     const harness = await RouterTestingHarness.create('/dashboard');
     const page = harness.fixture.nativeElement as HTMLElement;
     const contentHeader = Array.from(page.querySelectorAll('.sidebar__group-header')).find((header) =>
-      header.textContent?.includes('Content')
+      header.textContent?.includes('Publishing')
     ) as HTMLButtonElement;
 
     expect(contentHeader.getAttribute('aria-expanded')).toBe('true');

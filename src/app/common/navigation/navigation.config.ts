@@ -14,7 +14,7 @@ export interface NavigationGroup {
 
 export const navigationGroups: readonly NavigationGroup[] = [
   {
-    label: 'Main',
+    label: 'Match Management',
     items: [
       {
         label: 'Dashboard',
@@ -55,7 +55,7 @@ export const navigationGroups: readonly NavigationGroup[] = [
     ],
   },
   {
-    label: 'Content',
+    label: 'Publishing',
     items: [
       {
         label: 'Verifications',
