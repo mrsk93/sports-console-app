@@ -60,16 +60,25 @@ describe('console shell', () => {
     ) as HTMLButtonElement;
 
     expect(contentHeader.getAttribute('aria-expanded')).toBe('true');
+    expect(contentHeader.querySelector('.sidebar__group-chevron img')?.getAttribute('src')).toContain(
+      'ic_dropdown.svg'
+    );
 
     contentHeader.click();
     harness.fixture.detectChanges();
 
     expect(contentHeader.getAttribute('aria-expanded')).toBe('false');
+    expect(contentHeader.querySelector('.sidebar__group-chevron img')?.getAttribute('src')).toContain(
+      'ic_dropdown_up.svg'
+    );
 
     contentHeader.click();
     harness.fixture.detectChanges();
 
     expect(contentHeader.getAttribute('aria-expanded')).toBe('true');
+    expect(contentHeader.querySelector('.sidebar__group-chevron img')?.getAttribute('src')).toContain(
+      'ic_dropdown.svg'
+    );
   });
 
   it('activates route-scoped search without a cancel control', async () => {
