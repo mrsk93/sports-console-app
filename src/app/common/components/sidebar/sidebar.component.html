@@ -1,0 +1,73 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed()">
+  <div class="sidebar__brand">
+    <img
+      class="sidebar__brand-logo"
+      src="assets/branding/buzzer-admin-console.svg"
+      width="101"
+      height="24"
+      alt="Buzzer Admin Console"
+    />
+    <app-console-icon class="sidebar__brand-mark" name="buzzer_logo" />
+    <button
+      class="sidebar__collapse"
+      type="button"
+      (click)="toggleCollapsed()"
+      [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      [title]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    >
+      <app-console-icon name="collapse" />
+    </button>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Primary navigation">
+    <mat-accordion class="sidebar__accordion" multi>
+      @for (group of navigationGroups; track group.label) {
+        <mat-expansion-panel
+          class="sidebar__group"
+          [expanded]="isGroupExpanded(group.label)"
+          [hideToggle]="true"
+          (opened)="setGroupExpanded(group.label, true)"
+          (closed)="setGroupExpanded(group.label, false)"
+        >
+          <mat-expansion-panel-header
+            class="sidebar__group-header"
+            [collapsedHeight]="'32px'"
+            [expandedHeight]="'32px'"
+            [attr.aria-controls]="groupId(group.label)"
+          >
+            <mat-panel-title class="sidebar__group-label">{{ group.label }}</mat-panel-title>
+            <app-console-icon
+              class="sidebar__group-chevron"
+              [name]="isGroupExpanded(group.label) ? 'dropdown_up' : 'dropdown'"
+            />
+          </mat-expansion-panel-header>
+
+          <div class="sidebar__items" [id]="groupId(group.label)">
+            @for (item of group.items; track item.route) {
+              <a
+                class="sidebar__item"
+                [routerLink]="item.route"
+                routerLinkActive="sidebar__item--active"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: true }"
+                [attr.aria-label]="collapsed() ? item.label : null"
+                [title]="collapsed() ? item.label : null"
+              >
+                <app-console-icon [name]="item.icon" />
+                <span class="sidebar__item-label">{{ item.label }}</span>
+              </a>
+            }
+          </div>
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </nav>
+
+  <div class="sidebar__user">
+    <span class="sidebar__avatar" aria-hidden="true">A</span>
+    <div class="sidebar__user-copy">
+      <span class="sidebar__user-name">admin@buzzerfan.com</span>
+      <button class="sidebar__sign-out" type="button">Sign out</button>
+    </div>
+  </div>
+</aside>

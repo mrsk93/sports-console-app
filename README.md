@@ -1,59 +1,61 @@
-# SportsConsoleApp
+# Buzzer Intelligence Console
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+Angular 21 standalone application for the Buzzer Intelligence sports console.
 
-## Development server
+## Current shell
 
-To start a local development server, run:
+The application opens at `http://localhost:4200` on the dashboard route. The
+shared console shell currently includes:
 
-```bash
-ng serve
-```
+- A Figma-aligned dark theme using the Buzzer color tokens and Poppins/Inter
+  typography declarations.
+- A responsive collapsible sidebar with vertically scrollable primary
+  navigation and a fixed user account section.
+- Collapsible navigation groups: Match Management, Publishing, Finance, and
+  System.
+- SVG assets under `src/assets/icons` and branding assets under
+  `src/assets/branding`.
+- Placeholder routes for every navigation item. Each placeholder body currently
+  displays `Placeholder Text`.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Local workflow
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+The development server runs with Angular's development configuration. Its API
+boundary intentionally points to the production backend:
+`https://buzzer-game-moderation-backend.vercel.app/api`.
 
-To build the project run:
+Useful checks:
 
 ```bash
-ng build
+npm run check
+npm run build:development
+npm run build:production
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+`npm run check` runs linting, formatting validation, API-boundary verification,
+the unit tests, and a production build.
 
-## Running unit tests
+## API configuration
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+API settings are centralized in `src/environments` and exposed to application
+code through `src/app/core/api/api-config.ts`. Both development and production
+builds use the production API endpoint and the `/api` prefix. Components and
+services should consume `apiConfig` rather than embedding backend URLs.
 
-```bash
-ng test
-```
+## Deployment
 
-## Running end-to-end tests
+The repository is configured for Vercel’s Angular build output. The production
+build command is `npm run build:production`; its output is written to
+`dist/sports-console-app`. The GitHub repository is
+`https://github.com/mrsk93/sports-console-app.git`.
 
-For end-to-end (e2e) testing, run:
+## Project conventions
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Follow `docs/DEVELOPER_GUIDE.md` for Angular architecture, directory
+organization, SCSS conventions, SVG icon naming, API boundaries, and
+Conventional Commit messages.
