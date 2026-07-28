@@ -1,21 +1,56 @@
 import { provideLocationMocks } from '@angular/common/testing';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
 import { routes } from './app.routes';
+import { authInterceptor } from './core/auth/interceptors/auth.interceptor';
+import { AuthService } from './core/auth/services/auth.service';
+
+const authenticatedUser = {
+  id: 'user-1',
+  email: 'admin@buzzer.dev',
+  name: 'Admin User',
+  role: 'admin',
+};
 
 describe('console shell', () => {
   function configureRouter(): void {
     TestBed.configureTestingModule({
-      providers: [provideLocationMocks(), provideRouter(routes)],
+      providers: [
+        provideLocationMocks(),
+        provideRouter(routes),
+        provideHttpClient(withInterceptors([authInterceptor])),
+        provideHttpClientTesting(),
+      ],
     });
   }
+
+  async function createAuthenticatedHarness(url: string): Promise<RouterTestingHarness> {
+    TestBed.inject(AuthService).currentUser.set(authenticatedUser);
+    return RouterTestingHarness.create(url);
+  }
+
+  afterEach(() => {
+    sessionStorage.clear();
+    TestBed.inject(HttpTestingController).verify();
+  });
+
+  it('redirects unauthenticated navigation to login', async () => {
+    configureRouter();
+
+    const harness = await RouterTestingHarness.create('/dashboard');
+
+    expect(TestBed.inject(Router).url).toContain('/login');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Log in to Buzzer Admin Console');
+  });
 
   it('opens the dashboard with grouped navigation and a fixed section header', async () => {
     configureRouter();
 
-    const harness = await RouterTestingHarness.create('/dashboard');
+    const harness = await createAuthenticatedHarness('/dashboard');
     const page = harness.fixture.nativeElement as HTMLElement;
 
     expect(page.querySelector('h1')?.textContent).toContain('Sport Management');
@@ -35,7 +70,7 @@ describe('console shell', () => {
   it('navigates to a placeholder route and keeps collapsed navigation accessible', async () => {
     configureRouter();
 
-    const harness = await RouterTestingHarness.create('/sports');
+    const harness = await createAuthenticatedHarness('/sports');
     const page = harness.fixture.nativeElement as HTMLElement;
     const collapseButton = page.querySelector('button[aria-label="Collapse sidebar"]') as HTMLButtonElement;
 
@@ -53,7 +88,7 @@ describe('console shell', () => {
   it('toggles navigation groups independently', async () => {
     configureRouter();
 
-    const harness = await RouterTestingHarness.create('/dashboard');
+    const harness = await createAuthenticatedHarness('/dashboard');
     const page = harness.fixture.nativeElement as HTMLElement;
     const contentHeader = Array.from(page.querySelectorAll('.sidebar__group-header')).find((header) =>
       header.textContent?.includes('Publishing')
@@ -75,7 +110,7 @@ describe('console shell', () => {
   it('activates route-scoped search without a cancel control', async () => {
     configureRouter();
 
-    const harness = await RouterTestingHarness.create('/dashboard');
+    const harness = await createAuthenticatedHarness('/dashboard');
     const page = harness.fixture.nativeElement as HTMLElement;
     const searchInput = page.querySelector('input[type="search"]') as HTMLInputElement;
 

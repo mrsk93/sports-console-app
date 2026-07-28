@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { HeaderComponent } from '../common/components/header/header.component';
 import { SidebarComponent } from '../common/components/sidebar/sidebar.component';
 import { ConsoleSearchService } from '../common/services/console-search.service';
+import { AuthService } from '../core/auth/services/auth.service';
 
 @Component({
   selector: 'app-console-shell',
@@ -17,6 +18,7 @@ import { ConsoleSearchService } from '../common/services/console-search.service'
 })
 export class ConsoleShellComponent {
   private readonly router = inject(Router);
+  protected readonly authService = inject(AuthService);
   private readonly search = inject(ConsoleSearchService);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly isSidebarCollapsed = signal(false);
@@ -33,5 +35,9 @@ export class ConsoleShellComponent {
 
   protected onSidebarCollapsedChange(collapsed: boolean): void {
     this.isSidebarCollapsed.set(collapsed);
+  }
+
+  protected onSignOut(): void {
+    this.authService.logout();
   }
 }

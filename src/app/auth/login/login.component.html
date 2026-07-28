@@ -1,0 +1,96 @@
+<main class="login-page">
+  @if (!showEmailForm()) {
+    <section class="login-card login-card--options" aria-labelledby="login-options-title">
+      <h1 class="sr-only" id="login-options-title">Log in to Buzzer Admin Console</h1>
+
+      <img
+        class="login-card__logo"
+        src="assets/branding/buzzer-admin-console.svg"
+        width="140"
+        height="34"
+        alt="Buzzer Admin Console"
+      />
+
+      <div class="login-card__actions">
+        <button
+          class="login-provider-button login-provider-button--primary"
+          type="button"
+          (click)="continueWithEmail()"
+        >
+          Log in with email
+        </button>
+
+        <button class="login-provider-button" type="button" disabled aria-disabled="true">
+          <app-console-icon name="google" />
+          Continue with Google
+        </button>
+
+        <button class="login-provider-button" type="button" disabled aria-disabled="true">
+          <app-console-icon name="apple" />
+          Continue with Apple
+        </button>
+      </div>
+    </section>
+  } @else {
+    <section class="login-card login-card--form" aria-labelledby="login-form-title">
+      <button class="login-card__back" type="button" aria-label="Back to login options" (click)="goBack()">
+        <app-console-icon name="arrow_left" />
+      </button>
+
+      <div class="login-card__header">
+        <h1 class="sr-only" id="login-form-title">Log in with email</h1>
+        <img
+          class="login-card__logo"
+          src="assets/branding/buzzer-admin-console.svg"
+          width="140"
+          height="34"
+          alt="Buzzer Admin Console"
+        />
+      </div>
+
+      <form class="login-form" #loginForm="ngForm" novalidate (ngSubmit)="onSubmit(loginForm)">
+        @if (errorMessage()) {
+          <div class="login-form__error" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <div class="login-field" [class.login-field--invalid]="showEmailError(loginForm)">
+          <label class="sr-only" for="login-email">Email address</label>
+          <input
+            id="login-email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="Email Address*"
+            required
+            email
+            [(ngModel)]="email"
+          />
+        </div>
+        @if (showEmailError(loginForm)) {
+          <p class="login-field__error">Enter a valid email address.</p>
+        }
+
+        <div class="login-field login-field--password" [class.login-field--invalid]="showPasswordError(loginForm)">
+          <label class="sr-only" for="login-password">Password</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Password"
+            required
+            [(ngModel)]="password"
+          />
+          <p class="login-field__hint">Use all caps, numbers and symbols</p>
+        </div>
+        @if (showPasswordError(loginForm)) {
+          <p class="login-field__error">Password is required.</p>
+        }
+
+        <button class="login-form__submit" type="submit" [disabled]="isSubmitting()" [attr.aria-busy]="isSubmitting()">
+          {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+        </button>
+      </form>
+    </section>
+  }
+</main>

@@ -1,9 +1,12 @@
 export type ConsoleIconName =
+  | 'apple'
+  | 'arrow_left'
   | 'buzzer_logo'
   | 'currency'
   | 'dropdown'
   | 'dropdown_up'
   | 'featured'
+  | 'google'
   | 'governing'
   | 'collapse'
   | 'megaphone'
@@ -23,5 +26,5 @@ export type ConsoleIconName =
 
 export type NavigationIconName = Exclude<
   ConsoleIconName,
-  'buzzer_logo' | 'collapse' | 'dropdown' | 'dropdown_up' | 'search'
+  'apple' | 'arrow_left' | 'buzzer_logo' | 'collapse' | 'dropdown' | 'dropdown_up' | 'google' | 'search'
 >;
