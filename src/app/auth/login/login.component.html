@@ -1,0 +1,107 @@
+<main class="login-page">
+  @if (!showEmailForm()) {
+    <section class="login-card login-card--options" aria-labelledby="login-options-title">
+      <h1 class="sr-only" id="login-options-title">Log in to Buzzer Admin Console</h1>
+
+      <div class="login-card__header">
+        <img
+          class="login-card__logo"
+          src="assets/branding/buzzer-admin-console.svg"
+          width="140"
+          height="34"
+          alt="Buzzer Admin Console"
+        />
+      </div>
+
+      <div class="login-card__actions">
+        <app-common-button
+          class="login-provider-button login-provider-button--primary"
+          [fullWidth]="true"
+          (clicked)="continueWithEmail()"
+        >
+          Log in with email
+        </app-common-button>
+
+        <app-common-button
+          class="login-provider-button"
+          variant="secondary"
+          iconPlacement="leading"
+          [fullWidth]="true"
+          [disabled]="true"
+        >
+          <app-console-icon name="google" />
+          Continue with Google
+        </app-common-button>
+
+        <app-common-button
+          class="login-provider-button"
+          variant="secondary"
+          iconPlacement="leading"
+          [fullWidth]="true"
+          [disabled]="true"
+        >
+          <app-console-icon name="apple" />
+          Continue with Apple
+        </app-common-button>
+      </div>
+    </section>
+  } @else {
+    <section class="login-card login-card--form" aria-labelledby="login-form-title">
+      <app-common-button class="login-card__back" variant="icon" ariaLabel="Back to login options" (clicked)="goBack()">
+        <app-console-icon name="arrow_left" />
+      </app-common-button>
+
+      <div class="login-card__header">
+        <h1 class="sr-only" id="login-form-title">Log in with email</h1>
+        <img
+          class="login-card__logo"
+          src="assets/branding/buzzer-admin-console.svg"
+          width="140"
+          height="34"
+          alt="Buzzer Admin Console"
+        />
+      </div>
+
+      <form class="login-form" #loginForm="ngForm" novalidate (ngSubmit)="onSubmit(loginForm)">
+        @if (errorMessage()) {
+          <div class="login-form__error" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <app-common-input
+          class="login-field"
+          inputId="login-email"
+          name="email"
+          label="Email address"
+          [labelHidden]="true"
+          type="email"
+          autocomplete="username"
+          placeholder="Email Address*"
+          [required]="true"
+          [showErrors]="hasSubmitted()"
+          emailMessage="Enter a valid email address."
+          [(ngModel)]="email"
+        />
+
+        <app-common-input
+          class="login-field login-field--password"
+          inputId="login-password"
+          name="password"
+          label="Password"
+          [labelHidden]="true"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Password"
+          hint="Use all caps, numbers and symbols"
+          [required]="true"
+          [showErrors]="hasSubmitted()"
+          requiredMessage="Password is required."
+          [(ngModel)]="password"
+        />
+
+        <app-common-button class="login-form__submit" type="submit" [fullWidth]="true" [isLoading]="isSubmitting()">
+          {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+        </app-common-button>
+      </form>
+    </section>
+  }
+</main>

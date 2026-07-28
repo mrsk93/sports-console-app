@@ -2,12 +2,14 @@ import { ChangeDetectionStrategy, Component, input, output, signal } from '@angu
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatExpansionModule } from '@angular/material/expansion';
 
+import { AuthUser } from '../../../auth/models/auth.model';
+import { CommonButtonComponent } from '../common-button/common-button.component';
 import { ConsoleIconComponent } from '../console-icon/console-icon.component';
 import { navigationGroups } from '../../navigation/navigation.config';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [ConsoleIconComponent, MatExpansionModule, RouterLink, RouterLinkActive],
+  imports: [CommonButtonComponent, ConsoleIconComponent, MatExpansionModule, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,6 +17,8 @@ import { navigationGroups } from '../../navigation/navigation.config';
 export class SidebarComponent {
   readonly collapsed = input(false);
   readonly collapsedChange = output<boolean>();
+  readonly user = input<AuthUser | null>(null);
+  readonly signOut = output<void>();
   protected readonly navigationGroups = navigationGroups;
   protected readonly expandedGroups = signal(new Set(navigationGroups.map((group) => group.label)));
 
@@ -46,5 +50,9 @@ export class SidebarComponent {
 
   protected groupId(groupLabel: string): string {
     return `sidebar-group-${groupLabel.toLowerCase().replaceAll(' ', '-')}`;
+  }
+
+  protected userInitial(): string {
+    return this.user()?.name.trim().charAt(0).toUpperCase() || 'A';
   }
 }

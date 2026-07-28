@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { navigationItems } from './common/navigation/navigation.config';
+import { authGuard } from './core/auth/guards/auth.guard';
 import { ConsoleShellComponent } from './shell/console-shell.component';
 import { PlaceholderPage } from './shell/placeholder-page.component';
 
@@ -14,6 +15,11 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   {
     path: '',
+    loadChildren: () => import('./auth/auth.routes').then((module) => module.authRoutes),
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
     component: ConsoleShellComponent,
     children: placeholderRoutes,
   },

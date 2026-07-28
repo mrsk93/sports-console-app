@@ -1,0 +1,178 @@
+:host {
+  display: inline-block;
+}
+
+.common-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  min-height: 40px;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  font: 600 15px/22px var(--font-control);
+  letter-spacing: -0.025em;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.common-button--full-width {
+  width: 100%;
+}
+
+.common-button--primary {
+  background: var(--color-red);
+}
+
+.common-button--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-red) 88%, var(--color-white));
+}
+
+.common-button--secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.common-button--secondary:hover:not(:disabled) {
+  border-color: var(--color-text-secondary);
+}
+
+.common-button--ghost,
+.common-button--icon {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.common-button--ghost:hover:not(:disabled),
+.common-button--icon:hover:not(:disabled) {
+  color: var(--color-text-primary);
+  background: var(--color-surface-hover);
+}
+
+.common-button--icon {
+  width: 40px;
+  padding: 8px;
+}
+
+.common-button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.common-button--icon:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 var(--focus-ring-width) var(--focus-ring-color);
+}
+
+.common-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.common-button--loading {
+  cursor: wait;
+}
+
+.common-button__icon {
+  display: contents;
+}
+
+.common-button--icon .common-button__content {
+  display: none;
+}
+
+.common-button--leading-icon {
+  position: relative;
+}
+
+.common-button--leading-icon .common-button__icon {
+  position: absolute;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+:host(.login-provider-button) .common-button {
+  position: relative;
+  width: 100%;
+  gap: 10px;
+  border-color: var(--color-border);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+:host(.login-provider-button--primary) .common-button {
+  border-color: transparent;
+  background: var(--color-red);
+  cursor: pointer;
+}
+
+:host(.login-provider-button) .common-button:disabled {
+  opacity: 1;
+}
+
+:host(.login-card__back) .common-button,
+:host(.sidebar__collapse) .common-button {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 0;
+}
+
+:host(.sidebar__collapse) .common-button:hover:not(:disabled),
+:host(.sidebar__collapse) .common-button:focus-visible {
+  background: transparent;
+}
+
+:host(.sidebar__collapse--collapsed) .common-button app-console-icon {
+  transform: rotate(180deg);
+}
+
+:host(.sidebar__sign-out) .common-button {
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-yellow);
+  font: 400 12px/15px var(--font-body);
+  text-decoration: underline;
+}
+
+.common-button__spinner {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: common-button-spin 700ms linear infinite;
+}
+
+@keyframes common-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-button {
+    transition: none;
+  }
+
+  .common-button__spinner {
+    animation: none;
+  }
+}

@@ -1,5 +1,10 @@
 <div class="console-shell" [class.console-shell--collapsed]="isSidebarCollapsed()">
-  <app-sidebar [collapsed]="isSidebarCollapsed()" (collapsedChange)="onSidebarCollapsedChange($event)" />
+  <app-sidebar
+    [collapsed]="isSidebarCollapsed()"
+    [user]="authService.currentUser()"
+    (collapsedChange)="onSidebarCollapsedChange($event)"
+    (signOut)="onSignOut()"
+  />
 
   <main class="console-shell__main">
     <app-console-header title="Sport Management" />

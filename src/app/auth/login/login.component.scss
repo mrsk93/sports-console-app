@@ -1,0 +1,113 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-auth-background);
+}
+
+.login-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 16px;
+  background: var(--color-surface-deep);
+}
+
+.login-card--options {
+  max-width: 393px;
+  padding: 15px;
+  gap: 24px;
+}
+
+.login-card--form {
+  max-width: 513px;
+  padding-inline: 15px;
+  gap: 30px;
+}
+
+.login-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 66px;
+  padding: 16px 0;
+}
+
+.login-card__logo {
+  display: block;
+  width: 140px;
+  height: 34px;
+}
+
+.login-card__actions,
+.login-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.login-card__actions {
+  gap: 16px;
+}
+
+.login-provider-button,
+.login-form__submit {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+}
+
+.login-card__back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+}
+
+.login-form {
+  gap: 16px;
+}
+
+.login-field {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+}
+
+.login-field--password {
+  min-height: 70px;
+}
+
+.login-form__error {
+  color: var(--color-red);
+}
+
+.login-form__error {
+  margin: 0;
+  font: 400 12px/16px var(--font-control);
+}
+
+@media (max-width: 560px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card--form {
+    gap: 24px;
+  }
+}
